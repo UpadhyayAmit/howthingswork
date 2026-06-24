@@ -116,7 +116,7 @@ const sections = [
 export default function AspNetCorePage() {
   return (
     <MotionFade>
-      <div className="max-w-6xl">
+      <div>
         <div className="mb-10">
           <h1 className="text-3xl font-bold mb-3 tracking-tight" style={{ fontFamily: 'var(--font-heading)' }}>
             ASP.NET Core Internals
@@ -133,7 +133,7 @@ export default function AspNetCorePage() {
           groupColors={groupColors}
           title="ASP.NET Core Request Pipeline"
           height={470}
-          layoutConfig={{ ranksep: 95, nodesep: 65 }}
+          layoutConfig={{ ranksep: 120, nodesep: 115 }}
         />
         <div className="space-y-12">
           {sections.map((section, si) => {

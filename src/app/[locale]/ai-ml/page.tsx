@@ -110,7 +110,7 @@ const sections = [
 export default function AiMlPage() {
   return (
     <MotionFade>
-      <div className="max-w-6xl">
+      <div>
         <div className="mb-10">
           <h1 className="text-3xl font-bold mb-3 tracking-tight" style={{ fontFamily: 'var(--font-heading)' }}>
             AI & Machine Learning
@@ -126,7 +126,7 @@ export default function AiMlPage() {
           groupColors={groupColors}
           title="AI/ML Concept Map"
           height={390}
-          layoutConfig={{ ranksep: 48, nodesep: 52 }}
+          layoutConfig={{ ranksep: 120, nodesep: 120 }}
         />
         <div className="space-y-12">
           {sections.map((section, si) => (

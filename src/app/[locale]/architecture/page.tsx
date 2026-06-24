@@ -111,7 +111,7 @@ const sections = [
 export default function ArchitecturePage() {
   return (
     <MotionFade>
-      <div className="max-w-6xl">
+      <div>
         <div className="mb-10">
           <h1 className="text-3xl font-bold mb-3 tracking-tight" style={{ fontFamily: 'var(--font-heading)' }}>
             Architecture & Design Patterns
@@ -128,7 +128,7 @@ export default function ArchitecturePage() {
           groupColors={groupColors}
           title="Architecture Concept Map"
           height={370}
-          layoutConfig={{ ranksep: 100, nodesep: 65 }}
+          layoutConfig={{ ranksep: 120, nodesep: 120 }}
         />
         <div className="space-y-12">
           {sections.map((section, si) => (

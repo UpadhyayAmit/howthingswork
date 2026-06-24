@@ -101,7 +101,7 @@ const sections = [
 export default function CSharpCLRPage() {
   return (
     <MotionFade>
-      <div className="max-w-6xl">
+      <div>
         <div className="mb-10">
           <h1 className="text-3xl font-bold mb-3 tracking-tight" style={{ fontFamily: 'var(--font-heading)' }}>
             C# & .NET Runtime
@@ -117,7 +117,7 @@ export default function CSharpCLRPage() {
           groupColors={groupColors}
           title="CLR & C# Concept Map"
           height={440}
-          layoutConfig={{ ranksep: 72, nodesep: 85 }}
+          layoutConfig={{ ranksep: 120, nodesep: 130 }}
         />
         <div className="space-y-12">
           {sections.map((section, si) => (

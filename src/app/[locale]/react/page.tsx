@@ -192,7 +192,7 @@ const sections = [
 export default function ReactPage() {
   return (
     <MotionFade>
-      <div className="max-w-6xl">
+      <div>
         <div className="mb-10">
           <h1 className="text-3xl font-bold mb-3 tracking-tight" style={{ fontFamily: 'var(--font-heading)' }}>
             React Internals
@@ -212,17 +212,9 @@ export default function ReactPage() {
           title="How React Concepts Connect"
           height={580}
           layoutConfig={{
-            shapeDims: {
-              hexagon: { w: 128, h: 44 },
-              rounded: { w: 130, h: 42 },
-              pill: { w: 138, h: 36 },
-              diamond: { w: 88, h: 88 },
-              circle: { w: 70, h: 70 },
-              rectangle: { w: 130, h: 42 },
-            },
-            ranksep: 58,
-            nodesep: 18,
-            fitPadding: 0.04,
+            ranksep: 120,
+            nodesep: 100,
+            fitPadding: 0.06,
           }}
         />
 

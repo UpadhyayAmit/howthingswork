@@ -143,7 +143,7 @@ const sections = [
 export default function JavaScriptPage() {
   return (
     <MotionFade>
-      <div className="max-w-6xl">
+      <div>
         {/* Header */}
         <div className="mb-10">
           <h1 className="text-3xl font-bold mb-3 tracking-tight" style={{ fontFamily: 'var(--font-heading)' }}>
@@ -163,7 +163,7 @@ export default function JavaScriptPage() {
           groupColors={groupColors}
           title="How JavaScript Concepts Connect"
           height={460}
-          layoutConfig={{ ranksep: 48, nodesep: 52 }}
+          layoutConfig={{ ranksep: 110, nodesep: 110 }}
         />
 
         {/* Sections */}

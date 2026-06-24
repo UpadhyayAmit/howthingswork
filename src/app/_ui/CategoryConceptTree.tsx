@@ -568,7 +568,7 @@ export default function CategoryConceptTree({
           >
             <Background color="#1a2332" gap={24} size={1} />
             <Controls
-              showInteractive={false}
+              showInteractive={true}
               position="bottom-right"
               style={{
                 background: '#111827',

@@ -101,7 +101,7 @@ const sections = [
 export default function MicroservicesPage() {
   return (
     <MotionFade>
-      <div className="max-w-6xl">
+      <div>
         <div className="mb-10">
           <h1 className="text-3xl font-bold mb-3 tracking-tight" style={{ fontFamily: 'var(--font-heading)' }}>
             Microservice Architecture
@@ -118,7 +118,7 @@ export default function MicroservicesPage() {
           groupColors={groupColors}
           title="Microservice Architecture Map"
           height={370}
-          layoutConfig={{ ranksep: 95, nodesep: 65 }}
+          layoutConfig={{ ranksep: 125, nodesep: 115 }}
         />
         <div className="space-y-12">
           {sections.map((section, si) => (
