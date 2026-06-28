@@ -85,7 +85,25 @@ function CenterNode({ data }: { data: { params: NodeParams } }) {
         transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
         className="absolute inset-2 rounded-full border border-dashed border-cyan-500/15"
       />
-      <div className="z-10 text-center select-none" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <div className="z-10 text-center select-none" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+        <div
+          style={{
+            width: size * 0.26,
+            height: size * 0.26,
+            borderRadius: size * 0.08,
+            background: 'linear-gradient(135deg, rgba(59,130,246,0.25), rgba(168,85,247,0.35))',
+            border: '1px solid rgba(255,255,255,0.16)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontWeight: 950,
+            fontSize: size * 0.12,
+            lineHeight: 1,
+          }}
+        >
+          <span style={{ color: '#3b82f6' }}>H</span>
+          <span style={{ color: '#a855f7' }}>T</span>
+        </div>
         <h1
           style={{
             color: '#ffffff',
@@ -255,7 +273,7 @@ export default function DashboardFlow() {
   );
 
   return (
-    <div className="w-full h-full relative overflow-hidden bg-[#0b0f19]">
+    <div className="w-full h-full relative overflow-hidden bg-[#0b0f19] touch-pan-y">
       <style>{RF_STYLE}</style>
       <ReactFlow
         nodes={nodes}
@@ -275,7 +293,7 @@ export default function DashboardFlow() {
         minZoom={isMobile ? 0.6 : 1}
         maxZoom={1}
         proOptions={{ hideAttribution: true }}
-        preventScrolling={true}
+        preventScrolling={false}
       >
         <Background color="#161e2e" gap={30} size={1} />
       </ReactFlow>

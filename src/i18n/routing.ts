@@ -27,3 +27,13 @@ export const localeFlags: Record<string, string> = {
   hi: "🇮🇳",
   hin: "🇮🇳",
 };
+
+export const localeFlagImages: Record<string, string> = {
+  en: "gb",
+  fr: "fr",
+  ja: "jp",
+  zh: "cn",
+  de: "de",
+  hi: "in",
+  hin: "in",
+};

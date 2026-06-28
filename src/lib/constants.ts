@@ -1,7 +1,7 @@
 export const SITE_TITLE = "How Things Work";
 export const SITE_DESCRIPTION =
   "A visual, interactive encyclopedia that explains how technologies work internally.";
-export const SITE_URL = "https://howthingswork.aiwisdom.dev";
+export const SITE_URL = "https://howthingswork.live";
 
 export type NavItem = {
   label: string;

@@ -1,6 +1,6 @@
 # How Things Work
 
-A visual, interactive encyclopedia that explains how technologies work internally — deployed at [howthingswork.aiwisdom.dev](https://howthingswork.aiwisdom.dev).
+A visual, interactive encyclopedia that explains how technologies work internally — deployed at [howthingswork.live](https://howthingswork.live).
 
 ## What is this?
 

@@ -70,6 +70,12 @@ export default function ResizableLayout({ sidebar, children }: Props) {
 
   const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
 
+  function handleSidebarClick(e: React.MouseEvent<HTMLDivElement>) {
+    if ((e.target as HTMLElement).closest('a')) {
+      setIsMobileMenuOpen(false);
+    }
+  }
+
   return (
     <div ref={containerRef} className="flex flex-col lg:flex-row min-h-screen bg-[#0b0f19] relative">
       
@@ -105,15 +111,15 @@ export default function ResizableLayout({ sidebar, children }: Props) {
       {/* ─── SIDEBAR (Responsive) ─── */}
       <div
         className={cn(
-          "fixed lg:sticky top-0 h-screen z-[120] lg:z-[90] transition-transform lg:transition-none overflow-hidden border-r border-border/40 bg-[#0d1117]",
+          "fixed lg:sticky top-0 h-screen w-screen max-w-none lg:w-[var(--sidebar-width)] z-[120] lg:z-[90] transition-transform lg:transition-none overflow-hidden border-r border-border/40 bg-[#0d1117] shadow-2xl lg:shadow-none",
           isMobileMenuOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         )}
         style={{
-          width: collapsed ? 0 : sidebarWidth,
+          ['--sidebar-width' as string]: collapsed ? '0px' : `${sidebarWidth}px`,
           transition: isDragging ? "none" : "width 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
         }}
       >
-        <div style={{ width: sidebarWidth, minWidth: sidebarWidth }} className="h-full">
+        <div onClickCapture={handleSidebarClick} className="h-full w-full lg:w-[var(--sidebar-width)] lg:min-w-[var(--sidebar-width)]">
           {sidebar}
         </div>
       </div>

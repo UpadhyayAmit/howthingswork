@@ -1,9 +1,11 @@
 "use client";
 
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useState, useEffect } from "react";
 import { NAV_ITEMS, type NavItem } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import LocaleSwitcher from "./LocaleSwitcher";
+import { NavBarAuth } from "./NavBarAuth";
 
 /* Emoji Map for Sidebar */
 const categoryEmojis: Record<string, string> = {
@@ -36,6 +38,7 @@ const categoryColors: Record<string, string> = {
 
 function NavLink({ item, depth = 0 }: { item: NavItem; depth?: number }) {
   const pathname = usePathname();
+  const router = useRouter();
   const isActive = pathname === item.href;
   const isParentActive = pathname.startsWith(item.href) && item.href !== "/";
   const [expanded, setExpanded] = useState(isParentActive);
@@ -51,6 +54,15 @@ function NavLink({ item, depth = 0 }: { item: NavItem; depth?: number }) {
     ? "text-[15px] font-semibold py-2" 
     : "text-[13px] py-1.5 ml-6";
 
+  function handleParentClick() {
+    if (pathname !== item.href) {
+      setExpanded(true);
+      router.push(item.href);
+      return;
+    }
+    setExpanded((value) => !value);
+  }
+
   return (
     <div>
       <div className="flex items-center group">
@@ -65,9 +77,31 @@ function NavLink({ item, depth = 0 }: { item: NavItem; depth?: number }) {
             )}
           />
         )}
-        <Link
-          href={item.href}
-          className={cn(
+        {item.children ? (
+          <button
+            type="button"
+            onClick={handleParentClick}
+            className={cn(
+              "flex-1 flex items-center gap-3 px-3 rounded-xl text-left transition-all duration-200",
+              fontSizeClass,
+              isActive
+                ? "bg-accent/15 text-accent shadow-lg shadow-accent/5"
+                : isParentActive && isTopLevel
+                  ? "text-text-primary bg-white/5"
+                  : "text-text-secondary hover:text-text-primary hover:bg-elevated/80"
+            )}
+          >
+            {isTopLevel && (
+              <span className="text-xl flex-shrink-0 grayscale-[0.2] group-hover:grayscale-0 transition-all duration-300">
+                {categoryEmojis[item.href] || "📁"}
+              </span>
+            )}
+            <span className="truncate tracking-tight">{item.label}</span>
+          </button>
+        ) : (
+          <Link
+            href={item.href}
+            className={cn(
             "flex-1 flex items-center gap-3 px-3 rounded-xl transition-all duration-200",
             fontSizeClass,
             isActive
@@ -95,11 +129,13 @@ function NavLink({ item, depth = 0 }: { item: NavItem; depth?: number }) {
           )}
 
           <span className="truncate tracking-tight">{item.label}</span>
-        </Link>
+          </Link>
+        )}
         
         {item.children && (
           <button
             onClick={() => setExpanded(!expanded)}
+            title={expanded ? `Collapse ${item.label}` : `Expand ${item.label}`}
             className="p-2 text-text-secondary hover:text-text-primary rounded-lg hover:bg-elevated/80 transition-colors mr-1"
           >
             <svg
@@ -130,8 +166,6 @@ function NavLink({ item, depth = 0 }: { item: NavItem; depth?: number }) {
 }
 
 export default function Sidebar() {
-  const pathname = usePathname();
-
   return (
     <div className="flex flex-col h-full bg-[#0d1117] border-r border-[#1e293b]">
       {/* Brand area */}
@@ -157,13 +191,24 @@ export default function Sidebar() {
 
       {/* Navigation */}
       <nav className="flex-1 overflow-y-auto px-3 py-6 space-y-1.5 scrollbar-thin scrollbar-thumb-border hover:scrollbar-thumb-text-muted">
+        <Link
+          href="/"
+          className="mb-4 flex items-center gap-3 rounded-xl border border-border/40 bg-elevated/35 px-4 py-3 text-sm font-semibold text-text-secondary transition hover:border-accent/40 hover:text-text-primary lg:hidden"
+        >
+          <span aria-hidden="true">←</span>
+          Home
+        </Link>
         {NAV_ITEMS.map((item) => (
           <NavLink key={item.href} item={item} />
         ))}
       </nav>
 
       {/* Footer */}
-      <div className="p-4 border-t border-border/50">
+      <div className="space-y-3 p-4 border-t border-border/50">
+        <div className="lg:hidden space-y-3">
+          <LocaleSwitcher mobile />
+          <NavBarAuth mobile />
+        </div>
         <div className="bg-elevated/40 rounded-xl p-3 border border-border/30">
           <div className="flex items-center gap-3">
             <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />

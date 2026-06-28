@@ -141,3 +141,112 @@ body {
   background: var(--color-border);
   border-radius: 10px;
 }
+
+/* Clerk modal dark-mode hardening */
+.cl-modalBackdrop {
+  background: rgba(0, 0, 0, 0.78) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.cl-cardBox,
+.cl-card,
+.cl-modalContent {
+  background: #111827 !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.cl-cardBox :where(h1, h2, h3, p, span, label, button, div),
+.cl-card :where(h1, h2, h3, p, span, label, button, div),
+.cl-modalContent :where(h1, h2, h3, p, span, label, button, div) {
+  color: #f8fafc !important;
+}
+
+.cl-headerTitle,
+.cl-formFieldLabel,
+.cl-footerAction,
+.cl-identityPreviewText,
+.cl-formFieldAction,
+.cl-formResendCodeLink,
+.cl-breadcrumbsItem,
+.cl-formFieldHintText {
+  color: #f8fafc !important;
+}
+
+.cl-headerSubtitle,
+.cl-dividerText,
+.cl-footerActionText,
+.cl-formFieldInfoText,
+.cl-identityPreviewEditButton,
+.cl-formFieldSuccessText,
+.cl-footerPagesLink,
+.cl-navbarButton,
+.cl-profileSectionTitleText {
+  color: #cbd5e1 !important;
+}
+
+.cl-formFieldInput,
+.cl-otpCodeFieldInput {
+  background: #171b24 !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.cl-formFieldInput::placeholder {
+  color: #94a3b8 !important;
+}
+
+.cl-socialButtonsBlockButton,
+.cl-alternativeMethodsBlockButton,
+.cl-formFieldInputShowPasswordButton {
+  background: #171b24 !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.cl-socialButtonsBlockButton:hover,
+.cl-alternativeMethodsBlockButton:hover {
+  background: #1f2937 !important;
+}
+
+.cl-formButtonPrimary,
+.cl-formButtonPrimary span {
+  background: #a855f7 !important;
+  color: #ffffff !important;
+}
+
+.cl-footerActionLink,
+.cl-footerActionLink span,
+.cl-identityPreviewEditButton,
+.cl-formFieldAction,
+.cl-formFieldAction span {
+  color: #c084fc !important;
+}
+
+.cl-modalCloseButton,
+.cl-modalCloseButton svg,
+.cl-formFieldInputShowPasswordButton,
+.cl-formFieldInputShowPasswordButton svg {
+  color: #e2e8f0 !important;
+}
+
+.cl-dividerLine {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.cl-footer,
+.cl-internal-1dauvpw {
+  background: #171b24 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+select,
+select option {
+  background-color: #0b1220;
+  color: #f8fafc;
+}
+
+select option:checked {
+  background-color: #a855f7;
+  color: #ffffff;
+}

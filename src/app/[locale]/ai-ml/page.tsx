@@ -156,7 +156,6 @@ export default function AiMlPage() {
           ))}
         </div>
 
-        {/* Cross-link to aiwisdom.dev */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -168,22 +167,20 @@ export default function AiMlPage() {
               Go deeper on these concepts
             </h3>
             <p className="text-[13px] text-text-secondary leading-relaxed">
-              AI Wisdom covers RAG pipelines, transformer internals, agent architecture, and production deployment patterns — written for engineers
-              who build AI systems.
+              Want a specific AI or ML internal explained visually? Send a topic request and I will prioritize the concepts that are most useful for
+              working engineers.
             </p>
           </div>
-          <a
-            href="https://aiwisdom.dev/ai-architecture"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/about#enquiry"
             className="shrink-0 inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-5 py-2.5 text-sm font-semibold text-violet-300 transition hover:bg-violet-500/20 hover:text-violet-200"
           >
-            Explore on aiwisdom.dev
+            Suggest a topic
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
               <line x1="7" y1="17" x2="17" y2="7" />
               <polyline points="7 7 17 7 17 17" />
             </svg>
-          </a>
+          </Link>
         </motion.div>
       </div>
     </MotionFade>
