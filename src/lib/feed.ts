@@ -19,7 +19,8 @@ import { routing } from "@/i18n/routing";
 const AUTHOR = "Amit Upadhyay";
 const AUTHOR_EMAIL = "connect@amitupadhyay.com";
 const COVER = `${SITE_URL}/logo.png`;
-const PUB_EPOCH = Date.UTC(2025, 0, 1); // base for stable, synthesised pubDates
+const PUB_START = Date.UTC(2026, 0, 1);  // Jan 1 2026
+const PUB_END   = Date.UTC(2026, 5, 25); // Jun 25 2026
 
 // locale -> RSS <language> (BCP-47)
 const RSS_LANG: Record<string, string> = {
@@ -89,12 +90,14 @@ export async function renderTopicFeed(locale: string): Promise<string> {
     (category.children ?? []).map((topic) => ({ category, topic })),
   );
 
+  const step = topics.length > 1 ? (PUB_END - PUB_START) / (topics.length - 1) : 0;
+
   const items = topics
     .map(({ category, topic }, index) => {
       const url = localeUrl(locale, topic.href);
       const title = `${topic.label} · ${category.label}`;
       const description = `How ${topic.label} works — a visual, interactive explainer from ${SITE_TITLE}.`;
-      const pubDate = new Date(PUB_EPOCH + index * 86_400_000).toUTCString();
+      const pubDate = new Date(PUB_START + index * step).toUTCString();
 
       const html = `
         <p><img src="${COVER}" alt="${escapeXml(topic.label)}" /></p>
