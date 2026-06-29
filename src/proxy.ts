@@ -17,7 +17,7 @@ const clerkedProxy = clerkMiddleware(async (auth, req) => {
 
 const clerkApiProxy = clerkMiddleware(() => NextResponse.next());
 
-export default function proxy(req: NextRequest, event: NextFetchEvent) {
+export function proxy(req: NextRequest, event: NextFetchEvent) {
   const isApiRoute = req.nextUrl.pathname.startsWith('/api/');
   if (!CLERK_CONFIGURED) return isApiRoute ? NextResponse.next() : intlMiddleware(req);
   if (isApiRoute) return clerkApiProxy(req, event);
@@ -27,8 +27,6 @@ export default function proxy(req: NextRequest, event: NextFetchEvent) {
 export const config = {
   matcher: [
     '/api/:path*',
-    '/',
-    '/(en|fr|ja|zh|de|hi|hin)/:path*',
-    '/((?!api|_next|_vercel|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|xml|txt|csv|docx?|xlsx?|zip|webmanifest)).*)',
+    '/((?!api|_next|_vercel|.*\\..*).*)',
   ],
 };
