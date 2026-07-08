@@ -46,7 +46,7 @@ export async function sendContactEmail(opts: ContactMailOptions): Promise<void> 
   <p style="color:#6b7280;margin-bottom:6px;font-size:14px">Message:</p>
   <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;font-size:15px;line-height:1.6">${eMessage}</div>
   <hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0 12px">
-  <p style="color:#9ca3af;font-size:12px">Sent from <a href="https://howthingswork.live" style="color:#6366f1">howthingswork.live</a></p>
+  <p style="color:#9ca3af;font-size:12px">Sent from <a href="https://www.howthingswork.live" style="color:#6366f1">howthingswork.live</a></p>
 </body>
 </html>`;
 
@@ -85,7 +85,7 @@ export async function sendContactWelcomeEmail(opts: ContactMailOptions): Promise
         </div>
         <p style="margin:0;color:#a8b3c7;font-size:15px;line-height:1.7">
           While you wait, you can keep exploring visual engineering explanations at
-          <a href="https://howthingswork.live" style="color:#8b5cf6;text-decoration:none">howthingswork.live</a>.
+          <a href="https://www.howthingswork.live" style="color:#8b5cf6;text-decoration:none">howthingswork.live</a>.
         </p>
         <hr style="border:none;border-top:1px solid rgba(255,255,255,0.1);margin:24px 0 14px">
         <p style="margin:0;color:#7c879a;font-size:12px;line-height:1.6">
@@ -102,7 +102,7 @@ export async function sendContactWelcomeEmail(opts: ContactMailOptions): Promise
     to: visitorEmail,
     replyTo: from,
     subject: 'Thanks for contacting How Things Work',
-    text: `Hi ${visitorName},\n\nThanks for reaching out to How Things Work. Your enquiry about "${subject}" has reached Amit, and I will reply when I have useful context to share.\n\nExplore: https://howthingswork.live\n\nIf this was not you, you can ignore this email.`,
+    text: `Hi ${visitorName},\n\nThanks for reaching out to How Things Work. Your enquiry about "${subject}" has reached Amit, and I will reply when I have useful context to share.\n\nExplore: https://www.howthingswork.live\n\nIf this was not you, you can ignore this email.`,
     html,
   });
 }
