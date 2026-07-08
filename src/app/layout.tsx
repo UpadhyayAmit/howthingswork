@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'How Things Work',
     description: 'Visual engineering explanations for frameworks, runtimes, cloud systems, and architecture patterns.',
-    url: 'https://howthingswork.live',
+    url: SITE_URL,
     siteName: 'How Things Work',
     type: 'website',
   },
